@@ -74,11 +74,22 @@ public record ServerManifests(
      * Loads {@link ModSyncPaths#serverManifests()}, creating it if it does not exist. A new file
      * takes over any {@code manifestOverrides} that 0.1.2 kept in the client config, and those
      * are then dropped from the client config so there is one place to edit them.
+     *
+     * <p>A file written before {@code startupManifest} existed gets the key added, switched off,
+     * so the option can be found by opening the file.
      */
     public static ServerManifests loadOrCreate(ModSyncPaths paths) throws IOException {
         Path file = paths.serverManifests();
         if (Files.isRegularFile(file)) {
-            return load(file);
+            ServerManifests loaded = load(file);
+            if (!parse(file).has("startupManifest")) {
+                try {
+                    loaded.save(file);
+                } catch (IOException e) {
+                    // A read-only file still works; it just keeps not showing the key.
+                }
+            }
+            return loaded;
         }
         Map<String, String> migrated = legacyOverrides(paths.config());
         ServerManifests created = new ServerManifests(CURRENT_FORMAT_VERSION, migrated);

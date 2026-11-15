@@ -302,7 +302,8 @@ the same file:
 }
 ```
 
-It is off unless the pack sets it (a new file has `"startupManifest": ""`). When it is set,
+It is off unless the pack sets it (a new file has `"startupManifest": ""`, and a file from
+before 0.1.7 gets the key added the next time the game starts). When it is set,
 the first title screen of each session is replaced by the sync screen, with the same pages of
 tick boxes, review and browser downloads as on join. A pack that is already up to date goes
 straight on to the title screen. After a sync the player quits and restarts, as on join; the
@@ -312,9 +313,12 @@ join. If it uses the startup manifest, the join finds the pack already up to dat
 straight in.
 
 The sync screen takes the place of Minecraft's own title screen. Menu mods that restyle that
-screen, such as Mod Menu, work fine. A mod that swaps in a main menu of its own, one that is not
-Minecraft's title screen underneath, means the startup sync never starts; players then sync
-only when they join a listed server. Check a pack that uses such a mod before relying on this.
+screen, such as Mod Menu, work fine. So do mods that swap in a main menu of their own through
+Forge's or NeoForge's `ScreenEvent.Opening`, such as Battlegrounds Menu: ModSync takes the
+title screen before that event fires, and the custom menu appears once the sync screen is done.
+A mod that never opens Minecraft's title screen at all, or replaces it from a mixin of its own
+that runs first, means the startup sync never starts; players then sync only when they join a
+listed server. Check a pack that uses such a mod before relying on this.
 
 0.1.2 kept these URLs as `manifestOverrides` in the client config. They are moved here
 automatically the first time a newer version starts.

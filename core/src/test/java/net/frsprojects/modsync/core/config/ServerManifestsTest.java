@@ -164,6 +164,24 @@ class ServerManifestsTest {
                 .startupUrl());
     }
 
+    /** A file from before 0.1.7 gets the key, off, without losing its servers. */
+    @Test
+    void anOlderFileGainsTheStartupManifestKey() throws IOException {
+        ModSyncPaths paths = new ModSyncPaths(dir);
+        Files.createDirectories(paths.serverManifests().getParent());
+        Files.writeString(paths.serverManifests(),
+            "{\"formatVersion\":1,\"servers\":{\"a.example\":\"https://e/a.json\"}}",
+            StandardCharsets.UTF_8);
+
+        ServerManifests servers = ServerManifests.loadOrCreate(paths);
+
+        assertNull(servers.startupUrl());
+        assertEquals("https://e/a.json", servers.urlFor("a.example", 25565));
+        String text = Files.readString(paths.serverManifests());
+        assertTrue(text.contains("\"startupManifest\": \"\""), text);
+        assertTrue(text.contains("a.example"), text);
+    }
+
     @Test
     void aStartupManifestThatIsNotAUrlFailsLoudly() throws IOException {
         for (String bad : new String[] {"true", "1", "{}", "[\"https://e/m.json\"]"}) {
