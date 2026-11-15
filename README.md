@@ -264,6 +264,28 @@ automatically when the app runs over HTTPS.
 
 It ships as a Docker image; see its README for deployment.
 
+## Commands and controls
+
+ModSync has no key bindings.
+
+| Command | Side | Action |
+| --- | --- | --- |
+| `/modsync export [resolve] <folder> [packName] [packVersion]` | Client; dedicated server for operators (level 2) | Writes a manifest for a folder ([details](#creating-a-manifest--modsync-export)) |
+| `/modsync optional <pack>` | Client | Lists remembered choices for optional files |
+| `/modsync optional <pack> remove\|forget <mod>` | Client | Moves an optional mod aside on the next join, or asks about it again |
+| `/modsync optional <pack> reset` | Client | Asks about everything again |
+| `/modsync update` | Dedicated server, operators | Checks the server's manifest now; changes are applied when the server stops |
+
+On the sync screen:
+
+| Input | Action |
+| --- | --- |
+| Click a row (tick box pages) | Ticks or unticks that file |
+| Click a row (browser download page) | Opens that file's download page in the browser |
+| Drag files onto the game window (browser download page) | Imports them, like a download arriving in the watched folder |
+| Scroll wheel | Scrolls the list |
+| **Esc** | Same as **Cancel** / **Back**: leaves the screen without syncing |
+
 ## Configuration
 
 Two files, both created the first time the game starts. They are separate because one is meant
